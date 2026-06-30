@@ -1,0 +1,18 @@
+set sourcefiles {adder.sv booth_tb.sv booth.sv buffer.sv counter_n_bits.sv cu_booth.sv dff.sv gates.sv jkff.sv lshift.sv mux.sv register.sv srt2.sv logic_ops.sv shift_ops.sv subtraction.sv alu.sv alu_tb.sv}
+
+set topmodule alu_tb
+
+quit -sim
+
+if [file exists "work"] {vdel -all}
+vlib work
+
+if [catch "eval vlog $sourcefiles"] {
+    puts "correct the compilation errors"
+    return
+}
+
+vsim -voptargs=+acc $topmodule
+
+add wave *
+run -all
